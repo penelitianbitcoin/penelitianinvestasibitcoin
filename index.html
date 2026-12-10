@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Gen Z dan Bitcoin: Hasil Survei</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;700&family=DM+Sans:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0B0704;--surface:#15100B;--raise:#1F1710;--line:rgba(255,200,140,.11);--ink:#F2F2F2;--ink2:#A6A6A6;--ink3:#7D7D7D;--btc:#F7931A;--btc-ink:#1A1000;--track:#2B2118;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif}
+h1,h2,h3{font-weight:500;margin:0;line-height:1.1}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);min-height:min(92svh,760px);display:flex;flex-direction:column}
+#coins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+nav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px}
+.logo{display:flex;align-items:center;gap:8px;font-family:Sora,sans-serif;font-weight:500}
+.logo svg{width:24px;height:24px}
+.links{display:flex;gap:24px;font-size:.9rem;color:var(--ink2)}
+.links a{color:inherit;text-decoration:none}.links a:hover{color:var(--ink)}
+.hero-in{position:relative;margin:auto 0 auto max(0px,calc((100% - 1040px)/2));padding-top:32px;padding-bottom:80px;max-width:620px;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+
+h1{font-size:clamp(2.3rem,6.8vw,4.2rem);letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+
+.lead{color:var(--ink2);font-size:1.1rem;max-width:48ch;margin:24px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:32px}
+.cta{background:var(--btc);color:var(--btc-ink);padding:12px 24px;border-radius:12px;font-weight:500;text-decoration:none}
+.cta{transition:transform .15s,background .15s}.cta:hover{background:#FFA33A;transform:translateY(-1px)}.cta:active{transform:translateY(1px)}
+.ghost{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--ink3);transition:text-decoration-color .2s}.ghost:hover{text-decoration-color:var(--btc)}
+a:focus-visible,button:focus-visible,label:focus-within{outline:2px solid var(--btc);outline-offset:3px}
+.price{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:40px;background:var(--raise);border-radius:12px;padding:16px 20px;width:fit-content;max-width:100%}
+.pl{font-size:.75rem;color:var(--ink3);margin-bottom:4px}.pv{font-family:Sora,sans-serif;font-size:1.6rem;line-height:1.2;font-variant-numeric:tabular-nums}.pc{font-size:.85rem;color:#7FBF9F}
+section{margin-top:80px}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.02em;margin-bottom:8px}
+h3{font-size:1rem;margin-bottom:16px;line-height:1.3}
+.sub{color:var(--ink2);margin:0 0 24px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}
+.panel p{margin:0 0 12px;color:var(--ink2);font-size:.95rem}.panel p:last-child{margin:0}
+.panel b{color:var(--ink);font-weight:500}
+.panel a{color:var(--btc)}
+.big{font-family:Sora,sans-serif;font-size:2.8rem;color:var(--btc);line-height:1;margin-bottom:12px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:.9rem;color:var(--ink2);margin-bottom:24px}
+.bar .st{flex:1 1 260px}.bar b{color:var(--ink);font-weight:500}
+.btn{font:inherit;font-size:.9rem;font-weight:500;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--raise);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--btc)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:24px 24px 24px 0}.stats div+div{padding-left:24px;border-left:1px solid var(--line)}
+.stats b{display:block;font-family:Sora,sans-serif;font-weight:500;font-size:2.4rem;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stats span{color:var(--ink3);font-size:.85rem}
+.row{display:grid;grid-template-columns:minmax(90px,42%) 1fr 3rem;gap:12px;align-items:center;padding:6px 0;font-size:.9rem;color:var(--ink2)}
+.track{height:8px;background:var(--track);border-radius:4px;overflow:hidden}
+.fill{height:100%;background:var(--btc);border-radius:4px;transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1) .2s}
+.panel.in .fill{transform:none}
+.stack{clip-path:inset(0 100% 0 0 round 6px);transition:clip-path 1s cubic-bezier(.2,.7,.2,1) .2s}.panel.in .stack{clip-path:inset(0 0 0 0 round 6px)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),border-color .2s}
+.reveal.in{opacity:1;transform:none}
+.panel:hover{border-color:rgba(247,147,26,.45)}
+.notch{position:fixed;z-index:20;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translate(-50%,-90px);opacity:0;pointer-events:none;width:176px;background:#000;border:1px solid rgba(255,200,140,.18);border-radius:22px;overflow:hidden;transition:width .5s cubic-bezier(.34,1.35,.64,1),transform .5s cubic-bezier(.34,1.35,.64,1),opacity .3s}
+.notch.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.notch.open{width:min(360px,calc(100vw - 24px))}
+.pill{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:40px;padding:0 14px;background:none;border:0;color:var(--ink);font:inherit;font-size:.85rem;cursor:pointer;white-space:nowrap}
+.pill svg{width:18px;height:18px;flex:none}.pill.flip svg{animation:flipc .6s}
+@keyframes flipc{50%{transform:scaleX(.1)}}
+.npanel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.34,1.2,.64,1)}.notch.open .npanel{grid-template-rows:1fr}
+.ni{overflow:hidden;min-height:0;padding:0 16px}.notch.open .ni{padding-bottom:16px}
+.nstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 0 16px;border-top:1px solid var(--line)}
+.nstats b{display:block;font-family:Sora,sans-serif;font-weight:500;font-size:1.3rem;font-variant-numeric:tabular-nums}.nstats span{font-size:.75rem;color:var(--ink3)}
+.nlinks{display:flex;flex-wrap:wrap;gap:8px}.nlinks a{color:var(--ink);text-decoration:none;font-size:.85rem;padding:6px 12px;border-radius:999px;background:var(--raise)}.nlinks a:hover{background:var(--btc);color:var(--btc-ink)}.nlinks a.go{background:var(--btc);color:var(--btc-ink)}
+.links{display:none}
+#prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:var(--btc);z-index:10}
+.hero{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+.band{background:var(--btc);color:var(--btc-ink);overflow:hidden;white-space:nowrap;padding:18px 0;font-family:Sora,sans-serif;font-size:clamp(1.2rem,3vw,1.8rem)}
+.track2{display:inline-flex;animation:mq 30s linear infinite}
+.track2 span{display:inline-flex;align-items:center;gap:40px;padding-right:40px}
+.track2 span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--btc-ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.bigcoin{position:absolute;right:max(24px,calc((100% - 1040px)/2 + 24px));top:50%;margin-top:-140px;width:280px;height:280px;perspective:1000px;animation:float 5s ease-in-out infinite alternate}
+.coin3d{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:spin 8s linear infinite}
+.coin3d svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden}.coin3d svg+svg{transform:rotateY(180deg)}
+@keyframes spin{to{transform:rotateY(360deg)}}@keyframes float{to{transform:translateY(24px)}}
+@media (max-width:960px){.bigcoin{display:none}}
+.val{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.stack{display:flex;gap:2px;height:32px;border-radius:6px;overflow:hidden;margin:4px 0 16px}
+.stack div{display:flex;align-items:center;justify-content:center;color:#111;font-weight:500;font-size:.8rem;min-width:0;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.85rem;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.note{font-size:.8rem;color:var(--ink3);margin:12px 0 0}
+.quotes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.quotes li{padding:12px 16px;background:var(--raise);border-radius:8px;font-size:.9rem;color:var(--ink2)}
+.empty{color:var(--ink3);font-size:.9rem}
+.team{columns:2 240px;margin:0;padding-left:20px;color:var(--ink2)}.team li{margin-bottom:8px}.team b{color:var(--ink);font-weight:500}
+.find{margin:0;padding-left:20px;color:var(--ink2)}.find li{margin-bottom:12px}.find b{color:var(--ink);font-weight:500}
+footer{margin:80px 0 48px;color:var(--ink3);font-size:.85rem;border-top:1px solid var(--line);padding-top:24px}
+@media (max-width:640px){nav .logo,nav>.cta{display:none}.row{grid-template-columns:1fr 3rem}.row .lab{grid-column:1/-1}.hero-in{padding-bottom:48px}}
+@media (max-width:640px){.stats div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.fill{transform:none;transition:none}.stack{clip-path:none;transition:none}.track2,.coin3d,.bigcoin,.hero-in{animation:none}.notch,.npanel{transition:none}.pill.flip svg{animation:none}html{scroll-behavior:auto}}
+
+.hero{background:radial-gradient(900px 520px at 88% 100%,rgba(247,147,26,.16),transparent 65%),radial-gradient(800px 420px at 50% -10%,rgba(130,75,10,.28),transparent 70%),linear-gradient(rgba(255,200,140,.035) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(255,200,140,.035) 1px,transparent 1px) 0 0/56px 56px,#0B0704}
+.hero::before,.hero::after{content:"";position:absolute;top:42px;width:10px;height:10px;background:#7A5A12;z-index:1}
+.hero::before{left:38px}.hero::after{right:38px}
+.logo{font-size:1.5rem;font-weight:700;letter-spacing:-.03em;color:var(--ink);text-decoration:none}.logo svg{width:36px;height:36px}.dot{color:var(--btc);font-style:normal}
+.links{display:flex;gap:32px;font-size:.95rem}
+.seg{display:flex;padding:6px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,200,140,.18)}
+.seg a{padding:10px 20px;border-radius:999px;font-size:.9rem;font-weight:500;color:var(--ink2);text-decoration:none}.seg a.on{background:linear-gradient(180deg,#FFC93C,#F7931A);color:#2A1700}
+.hero-in{margin:auto;max-width:1040px;padding:32px 24px 56px;text-align:center}
+.tag{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:#C9B08A;margin:0}.tag b{color:var(--ink)}
+.gline{display:block;width:72px;height:2px;margin:20px auto;background:linear-gradient(90deg,transparent,#F7B928,transparent)}
+h1{font-size:clamp(2.4rem,7vw,5rem);font-weight:700;letter-spacing:-.045em;line-height:1.04;margin:24px auto 0;max-width:18ch}
+.gold{background:linear-gradient(90deg,#FFD36B,#F7931A);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px rgba(247,147,26,.45))}
+.lead{margin:24px auto 0;font-size:1.25rem;color:#D9C7A8;max-width:44ch}
+.btns{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:40px}
+.pb{display:inline-flex;align-items:center;height:60px;padding:0 32px;border-radius:999px;font-weight:600;font-size:1.02rem;text-decoration:none;transition:transform .15s}
+.pb:hover{transform:translateY(-2px)}.pb:active{transform:translateY(1px)}
+.gold-b{background:linear-gradient(180deg,#FFC93C,#F7931A);color:#2A1700;box-shadow:0 12px 40px rgba(247,147,26,.35)}
+.white{background:#fff;color:#111}
+.dark{background:rgba(255,255,255,.04);border:1px solid rgba(255,200,140,.25);color:#F3E6D2}
+.count{margin:28px 0 0;font-weight:600;font-size:1.05rem}
+.dots{display:flex;gap:12px;justify-content:center;margin-top:20px}.dots i{width:5px;height:5px;border-radius:50%;background:#7A5A12}
+@media (max-width:900px){.links{display:none}}
+@media (max-width:640px){.logo{display:flex}.seg{display:none}.pb{height:52px;padding:0 24px}.tag{letter-spacing:.14em}.hero::before,.hero::after{display:none}}
+
+.dn{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.dn svg{width:150px;flex:none;opacity:0;transform:scale(.85) rotate(-40deg);transition:opacity .8s,transform 1s cubic-bezier(.2,.7,.2,1) .15s}.panel.in .dn svg{opacity:1;transform:none}
+.lg{list-style:none;margin:0;padding:0;font-size:.85rem;color:var(--ink2);flex:1 1 120px}.lg li{display:flex;gap:8px;align-items:center;margin:6px 0}.lg i{width:10px;height:10px;border-radius:2px;flex:none}.lg b{color:var(--ink);font-weight:500;margin-left:auto;padding-left:8px}
+svg .tx{fill:var(--ink3);font-size:10px}svg .tv{fill:var(--ink);font-size:10px}svg .ax{stroke:var(--line);stroke-width:1}svg .big2{fill:var(--ink);font:500 26px Sora,sans-serif}
+.panel svg{max-width:100%;height:auto;display:block}.dn svg{width:150px}
+.bx{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.7,.2,1) .2s}.panel.in .bx{transform:none}
+.ln{opacity:0;transition:opacity 1s .25s}.panel.in .ln{opacity:1}
+@media (prefers-reduced-motion:reduce){.bx,.dn svg{transform:none;opacity:1;transition:none}.ln{opacity:1;transition:none}}
+
+h2{font-size:clamp(2rem,5.5vw,3.6rem);font-weight:700;letter-spacing:-.045em;line-height:1.05}
+h3{font-weight:500;letter-spacing:-.01em}
+main section>h2,main section>.sub{text-align:center}.sub{margin:0 auto 40px}
+.w{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(10px)}
+h2.in .w{animation:wordin .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*80ms + .1s)}
+@keyframes wordin{from{opacity:0;transform:translateY(.45em);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+.shine,.gold,.stats b,.hugenum{background:linear-gradient(100deg,#F7931A 0%,#FFD36B 40%,#FFF6DC 50%,#FFD36B 60%,#F7931A 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 3.8s linear infinite}
+.gold{filter:drop-shadow(0 0 28px rgba(247,147,26,.45))}
+@keyframes sheen{to{background-position:-250% 0}}
+.panel{border-radius:24px;border:1px solid rgba(255,200,140,.12);background:linear-gradient(180deg,rgba(255,200,140,.07),rgba(255,200,140,.02))}
+.bar{border-radius:24px;border-left:1px solid var(--line)}
+.stats{border:0;text-align:center}.stats div,.stats div+div{border:0;padding:24px 12px}.stats b{font-weight:700;font-size:clamp(2.4rem,6vw,3.6rem);letter-spacing:-.04em}
+.bg-sec{position:relative;isolation:isolate;text-align:center;padding:72px 0;margin-top:80px}
+.bg-sec::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(255,200,140,.05) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(255,200,140,.05) 1px,transparent 1px) 0 0/56px 56px,radial-gradient(520px 300px at 50% 45%,rgba(247,147,26,.18),transparent 70%);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 78%)}
+.bg-sec h2{max-width:16ch;margin:0 auto}
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:64px 56px;margin-top:56px}
+.hugenum{display:inline-block;font-family:Sora,sans-serif;font-weight:700;font-size:clamp(3.4rem,10vw,6.5rem);letter-spacing:-.05em;line-height:1}
+.beat p{color:#D9C7A8;max-width:44ch;margin:16px auto 12px;font-size:1.05rem}.beat a{color:var(--btc);font-size:.9rem}
+.wide{grid-column:1/-1}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tab{font:inherit;font-size:.85rem;padding:6px 16px;border-radius:999px;border:1px solid rgba(255,200,140,.22);background:transparent;color:var(--ink2);cursor:pointer}.tab i{font-style:normal;opacity:.7;margin-left:6px}
+.tab.on{background:linear-gradient(180deg,#FFC93C,#F7931A);color:#2A1700;border-color:transparent}
+.kwl{font-size:.8rem;color:var(--ink3);margin:0 0 8px}.kws{margin-bottom:16px}
+.kws span{display:inline-block;margin:0 8px 8px 0;padding:4px 14px;border-radius:999px;background:rgba(247,147,26,.14);color:#FFD36B;font-size:.85rem}.kws i{font-style:normal;opacity:.7;margin-left:6px}
+.txp .quotes{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.quotes li{padding:14px 20px;background:rgba(255,200,140,.07);border-radius:20px;color:#E8D9BD;animation:qin .5s both;animation-delay:calc(var(--i)*50ms)}
+.quotes li::before{content:"\201C";color:var(--btc);font-family:Sora,sans-serif;font-size:1.5em;line-height:0;margin-right:6px;vertical-align:-.3em}
+@keyframes qin{from{opacity:0;transform:translateY(10px);filter:blur(6px)}}
+.more{margin-top:16px}
+@media (prefers-reduced-motion:reduce){.w{opacity:1;transform:none;filter:none}h2.in .w,.quotes li{animation:none}.shine,.gold,.stats b,.hugenum{animation:none}}
+.tick{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;align-items:center;width:fit-content;max-width:100%;margin:20px auto 0;padding:10px 20px;border-radius:999px;background:rgba(255,200,140,.07);border:1px solid rgba(255,200,140,.18);font-size:.95rem}
+.tick::before{content:"";width:8px;height:8px;border-radius:50%;background:#F7931A;animation:pulse 1.6s ease-in-out infinite}
+.tick b{font-family:Sora,sans-serif;font-weight:700;font-variant-numeric:tabular-nums}.tl{color:var(--ink3);font-size:.8rem}.tick .up{color:#FFD36B}.tick .dn{color:#D9B382}
+@keyframes pulse{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.tick::before{animation:none}}
+.bar .btn{display:none}.admin .bar .btn{display:inline-block}.admin .bar .btn[hidden]{display:none}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="notch" id="notch"><button class="pill" id="pill" type="button" aria-expanded="false" aria-controls="npanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F7931A"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="#B96A0A"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="700" fill="#5C3300" font-family="Arial,sans-serif">B</text></svg><span id="nsec">Gen Z dan Bitcoin</span></button><div class="npanel" id="npanel"><div class="ni"><div class="nstats"><div><b id="n1">-</b><span>responden</span></div><div><b id="n2">-</b><span>menilai penting</span></div><div><b id="n3">-</b><span>tertarik</span></div></div><div class="nlinks"><a href="#latar">Latar belakang</a><a href="#hasil">Hasil</a><a href="#banding">Perbandingan</a><a href="#kesimpulan">Kesimpulan</a><a href="#tim">Tim</a><a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLSevIJ2Cbxr740Yle3zdWCJbz34MCxp-7Pmf_O4YLsoDfDiL2A/viewform" target="_blank" rel="noopener">Isi kuesioner</a></div></div></div></div>
+<header class="hero" id="top">
+<canvas id="coins" aria-hidden="true"></canvas>
+<nav class="wrap">
+<a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F7931A"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="#B96A0A" stroke-width="1"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="700" fill="#5C3300" font-family="Arial,sans-serif">B</text></svg>Survei Gen Z<i class="dot">.</i></a>
+<div class="links"><a href="#latar">Latar belakang</a><a href="#hasil">Hasil</a><a href="#banding">Perbandingan</a><a href="#kesimpulan">Kesimpulan</a><a href="#metode">Metodologi</a><a href="#tim">Tim</a></div>
+<div class="seg"><a class="on" href="#hasil">Hasil</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSevIJ2Cbxr740Yle3zdWCJbz34MCxp-7Pmf_O4YLsoDfDiL2A/viewform" target="_blank" rel="noopener">Kuesioner</a></div>
+</nav>
+<div class="wrap hero-in">
+<p class="tag">Survei mahasiswa <b>STIE Wiyata Mandala</b> — dampak investasi Bitcoin terhadap Gen Z.</p>
+<span class="gline"></span>
+<h1>Gen Z dan Bitcoin: ikut tren atau <span class="gold">paham risikonya?</span></h1>
+<p class="lead">Kami bertanya ke anak muda apa yang mendorong mereka membeli Bitcoin, apa yang terjadi setelahnya, dan seberapa jauh mereka belajar lebih dulu.</p>
+<div class="btns"><a class="pb gold-b" href="https://docs.google.com/forms/d/e/1FAIpQLSevIJ2Cbxr740Yle3zdWCJbz34MCxp-7Pmf_O4YLsoDfDiL2A/viewform" target="_blank" rel="noopener">Isi kuesioner</a><a class="pb white" href="#hasil">Lihat hasil</a><a class="pb dark" href="#latar">Latar belakang</a><a class="pb dark" href="#tim">Tim peneliti</a></div>
+<p class="count" id="hc"></p>
+<p class="tick" id="tick" aria-live="polite"><span class="tl">Harga BTC</span><b id="tpx">memuat...</b><span id="tusd"></span><span id="tch"></span><span class="tl" id="tt"></span></p>
+<span class="gline"></span>
+<p class="tag">20 pertanyaan, anonim, untuk keperluan akademik.</p>
+<div class="dots"><i></i><i></i><i></i></div>
+</div>
+</header>
+
+<div class="band" aria-hidden="true"><div class="track2"><span class="pxt">BTC</span><span>ikut tren?</span><span>DYOR</span><span>paham risikonya?</span><span>HODL</span><span>FOMO</span><span>buy the dip</span><span class="pxt">BTC</span><span>ikut tren?</span><span>DYOR</span><span>paham risikonya?</span><span>HODL</span><span>FOMO</span><span>buy the dip</span></div></div>
+
+<main class="wrap">
+<section id="latar" class="bg-sec"><p class="tag">Latar belakang</p><span class="gline"></span>
+<h2>Anak muda, Bitcoin, dan rasa takut ketinggalan</h2>
+<div class="story">
+<div class="beat"><div class="hugenum">24,93%</div><p>Gen Z (lahir 1997 sampai 2012) adalah generasi terbesar di Indonesia menurut SUPAS 2025 BPS per 5 Mei 2026. Peran mereka besar di sosial, ekonomi, dan dunia digital.</p><a href="https://indonesiabaik.id/infografis/gen-z-mendominasi-indonesia-saat-ini" target="_blank" rel="noopener">Sumber: Indonesia Baik</a></div>
+<div class="beat"><div class="hugenum">FOMO</div><p>Tidak sedikit anak muda berinvestasi karena ikut-ikutan dan ingin cepat kaya, padahal harga Bitcoin sangat fluktuatif. Bitcoin makin sering muncul di media sosial, dari konten influencer sampai cerita untung besar. Karena itu kami ingin tahu apa yang sebenarnya terjadi pada Gen Z yang berinvestasi di Bitcoin.</p><a href="https://finance.detik.com/fintech/d-8304139/heboh-fenomena-gen-z-fomo-investasi-kripto-kok-bisa-sih" target="_blank" rel="noopener">Sumber: Detik Finance</a></div>
+</div></section>
+
+<section id="hasil"><h2>Hasil survei</h2><p class="sub">Pertanyaan 1 sampai 20. Skor rata-rata dari 1 (sangat tidak setuju) sampai 5 (sangat setuju).</p>
+<div class="bar"><span class="st" id="status"></span>
+<label class="btn">Muat CSV hasil survei<input type="file" id="file" accept=".csv,text/csv" hidden></label>
+<button class="btn" id="demo" type="button">Pakai data contoh</button></div>
+<div class="stats" id="stats"></div></section>
+
+<section><h2>Kapan responden mengisi?</h2><p class="sub">Dihitung dari kolom Timestamp Google Form.</p><div class="grid" id="s-waktu"></div></section>
+<section><h2>Siapa responden kami?</h2><p class="sub">Pertanyaan 1 sampai 3.</p><div class="grid" id="s-profil"></div></section>
+<section><h2>Pentingkah investasi bagi anak muda?</h2><p class="sub">Pertanyaan 4 dan alasan responden (5).</p><div class="grid" id="s-pandangan"></div></section>
+<section><h2>Apa yang mendorong minat?</h2><p class="sub">Pertanyaan 6 sampai 8. Skor rata-rata dari 1 (sangat tidak setuju) sampai 5 (sangat setuju).</p><div class="grid" id="s-pendorong"></div></section>
+<section><h2>Bagaimana perilaku investasinya?</h2><p class="sub">Pertanyaan 9 sampai 12.</p><div class="grid" id="s-perilaku"></div></section>
+<section><h2>Dampak investasi Bitcoin</h2><p class="sub">Pertanyaan 13 sampai 17: dampak positif, dampak negatif, dan hasil investasi.</p><div class="grid" id="s-dampak"></div></section>
+<section><h2>Literasi dan minat ke depan</h2><p class="sub">Pertanyaan 18 sampai 20.</p><div class="grid" id="s-literasi"></div></section>
+
+<section id="banding"><h2>Perbandingan antar jawaban</h2><p class="sub">Persentase dihitung per kelompok. Angka dalam kurung adalah jumlah responden di kelompok itu.</p><div class="grid" id="s-banding"></div></section>
+<section id="kesimpulan"><h2>Temuan utama dan kesimpulan</h2><p class="sub">Dihitung otomatis dari data yang sedang dimuat.</p><div class="panel"><ul class="find" id="find"></ul></div></section>
+<section id="metode"><h2>Metodologi</h2><p class="sub">Cara data dikumpulkan dan batasan yang perlu diketahui sebelum membaca hasilnya.</p>
+<div class="grid"><div class="panel"><h3>Metode</h3><p>Survei kuantitatif online lewat Google Form untuk tujuan akademik. Responden mengisi sendiri, sukarela, dan anonim.</p></div>
+<div class="panel"><h3>Instrumen</h3><p>20 pertanyaan tentang profil, pandangan investasi, pendorong minat, perilaku, dampak, dan literasi. Pertanyaan sikap memakai skala 1 sampai 5.</p></div>
+<div class="panel"><h3>Batasan</h3><p>Sampel tidak dipilih secara acak dan ukurannya terbatas, jadi hasil tidak mewakili seluruh Gen Z Indonesia. Skor paham dan minat adalah penilaian diri responden.</p></div></div></section>
+<section id="disclaimer"><h2>Disclaimer dan sumber</h2><div class="grid"><div class="panel"><h3>Disclaimer</h3><p>Halaman ini adalah hasil penelitian akademik, bukan saran, ajakan, atau rekomendasi untuk membeli atau menjual Bitcoin.</p><p>Harga Bitcoin sangat fluktuatif dan dapat menimbulkan kerugian. Pertimbangkan kondisi keuanganmu sendiri sebelum berinvestasi.</p><p>Hasil survei tidak mewakili seluruh Gen Z Indonesia.</p></div><div class="panel"><h3>Sumber</h3><p>Data primer: kuesioner Google Form yang dibuat tim peneliti.</p><p>Data penduduk: SUPAS 2025 (BPS) lewat <a href="https://indonesiabaik.id/infografis/gen-z-mendominasi-indonesia-saat-ini" target="_blank" rel="noopener">Indonesia Baik</a>.</p><p>Fenomena FOMO: <a href="https://finance.detik.com/fintech/d-8304139/heboh-fenomena-gen-z-fomo-investasi-kripto-kok-bisa-sih" target="_blank" rel="noopener">Detik Finance</a>.</p></div></div></section>
+<section id="tim"><h2>Tim peneliti</h2><p class="sub">Mahasiswa Sekolah Tinggi Ilmu Ekonomi Wiyata Mandala.</p>
+<div class="panel"><ol class="team"><li><b>Antonius Andronikus Zoromi</b><br>20261155012</li><li><b>Delvi Triana Hulu</b><br>20261165009</li><li><b>Jesslyn Alvina</b><br>20261155009</li><li><b>Valeria Christian</b><br>20261155010</li><li><b>Vallerie Margaretha</b><br>20261165010</li></ol></div></section>
+<footer>Sumber: survei Google Form. Data anonim dan hanya untuk keperluan akademik. Halaman ini bukan saran untuk membeli atau menjual Bitcoin.</footer>
+</main>
+
+<script>
+/* Peta pertanyaan = urutan kolom di Google Sheets (kolom A = Timestamp, jadi pertanyaan 1 ada di kolom B). */
+const Q={
+1:{t:"Rentang usia",k:"cat",o:["Di bawah 17 Tahun","17-20 Tahun","21-29 Tahun"]},
+2:{t:"Status saat ini",k:"cat",o:["Mahasiswa","Bekerja","Wirausaha","Belum Bekerja"]},
+3:{t:"Pemasukan atau uang saku per bulan",k:"cat",o:["Rp. 1 Juta","Rp. 1-3 Juta","Rp. 3-5 Juta","Lebih dari Rp. 5 Juta"]},
+4:{t:"Penting atau tidak berinvestasi?",k:"stack",c:["#F7931A","#D9B382"],o:["Penting","Tidak Penting"]},
+5:{t:"Alasan memilih jawaban tersebut",k:"txt",x:["Karena harga kebutuhan makin naik, jadi harus mulai nabung dari muda.","Supaya punya dana untuk masa depan dan tidak bergantung pada orang tua.","Investasi melatih kita mengelola uang sejak dini.","Belum tentu penting, soalnya uang saya saja masih pas-pasan.","Penting asal paham risikonya dan tidak ikut-ikutan.","Dengan berinvestasi uang tidak habis untuk hal konsumtif."]},
+6:{t:"Sumber informasi tentang Bitcoin",k:"cat",o:["Sosial Media (Tiktok, Instagram, Youtube)","Teman atau keluarga","Berita"]},
+7:{t:"Konten influencer meningkatkan minat saya",k:"lik"},
+8:{t:"Tertarik karena potensi keuntungan tinggi",k:"lik"},
+9:{t:"Lama berinvestasi di Bitcoin",k:"cat",o:["Kurang dari 3 bulan","3-12 Bulan","1-2 Tahun","Lebih dari 2 tahun"]},
+10:{t:"Seberapa paham tentang Bitcoin",k:"cat",o:["Sangat Paham","Cukup Paham","Kurang Paham","Tidak Paham"]},
+11:{t:"Persen pemasukan untuk Bitcoin",k:"cat",o:["Kurang dari 10%","10-25%","26-50%","Lebih dari 50%"]},
+12:{t:"Sumber dana investasi",k:"cat",o:["Uang saku atau Gaji","Tabungan","Pinjaman atau Paylater","Dana Darurat"]},
+13:{t:"Menambah pendapatan atau aset saya",k:"lik"},
+14:{t:"Saya paham Bitcoin berisiko tinggi",k:"lik"},
+15:{t:"Dapat menimbulkan kerugian dan rasa cemas",k:"lik"},
+16:{t:"Alasan memilih jawaban tersebut (dampak)",k:"txt",x:["Harganya naik turun terus, jadi sering kepikiran.","Lumayan menambah uang jajan walau kecil.","Pernah rugi karena beli saat harga lagi tinggi.","Jadi lebih sering belajar soal keuangan.","Cemas kalau harga turun mendadak.","Untungnya belum seberapa, tapi pengalamannya berharga."]},
+17:{t:"Hasil investasi sejauh ini",k:"stack",c:["#FFD36B","#D9B382","#9A3412"],o:["Untung","Impas","Rugi"]},
+18:{t:"Mempelajari cara kerja Bitcoin dan blockchain dulu",k:"lik"},
+19:{t:"Tertarik berinvestasi Bitcoin dalam 1 tahun ke depan?",k:"stack",c:["#F7931A","#D9B382","#9A5B1F"],o:["Ya","Mungkin","Tidak"]},
+20:{t:"Dampak terbesar Bitcoin bagi anak muda",k:"txt",x:["Bisa bikin ikut-ikutan tanpa paham risikonya.","Membuka peluang belajar investasi sejak dini.","Anak muda gampang tergiur untung cepat.","Jadi lebih melek teknologi keuangan.","Risiko rugi besar kalau tidak hati-hati.","Mendorong kita menabung dan merencanakan keuangan."]}
+};
+const LIK={"sangat tidak setuju":1,"tidak setuju":2,"netral":3,"setuju":4,"sangat setuju":5};
+const LAYOUT={"s-profil":["d1",2,"h3"],"s-pandangan":["p4",5],"s-pendorong":["c6","m7,8"],"s-perilaku":[9,10,"h11","p12"],"s-dampak":["a13,14,15","c17",16],"s-literasi":["hl18","d19",20],"s-waktu":["t"]};
+const COL=["#F7931A","#D9B382","#9A5B1F","#9A3412","#FFD36B"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let rows=[],demo=true;
+
+function seeded(){let a=7;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function ts(r){const d=new Date(2026,10,20+Math.floor(Math.pow(r(),.75)*14)),p=n=>String(n).padStart(2,"0");return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()+" "+p(8+Math.floor(r()*13))+":"+p(Math.floor(r()*60))+":00"}
+function makeDemo(){const r=seeded(),L=Object.keys(LIK).reverse().map(s=>s.replace(/(^|\s)\S/g,c=>c.toUpperCase()));
+ return Array.from({length:60},()=>{const row=[ts(r)];for(let i=1;i<=20;i++){const q=Q[i];
+  if(q.k==="txt")row.push(q.x[Math.floor(r()*q.x.length)]);
+  else{const o=q.k==="lik"?L:q.o;row.push(o[Math.floor(Math.pow(r(),1.6)*o.length)])}}return row})}
+
+function parseCSV(t){const out=[];let row=[],f="",q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===","){row.push(f);f=""}
+  else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);out.push(row);row=[];f=""}
+  else f+=c}
+ if(f||row.length){row.push(f);out.push(row)}return out.filter(r=>r.some(x=>x.trim()))}
+
+const col=n=>rows.map(r=>(r[n]||"").trim()).filter(Boolean);
+function count(n){const m={};col(n).forEach(v=>m[v]=(m[v]||0)+1);const o=Q[n].o||[];
+ const keys=[...o.filter(k=>k in m),...Object.keys(m).filter(k=>!o.includes(k))];
+ // cocokkan tanpa peduli huruf besar-kecil
+ return keys.map(k=>[k,m[k]])}
+function mean(n){const v=col(n).map(x=>LIK[x.toLowerCase()]).filter(Boolean);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
+
+const card=(t,b)=>`<div class="panel"><h3>${esc(t)}</h3>${b}</div>`;
+function bars(items,max,fmt){return items.map(([k,v])=>`<div class="row"><span class="lab">${esc(k)}</span><div class="track"><div class="fill" style="width:${v/max*100}%"></div></div><span class="val">${fmt(v)}</span></div>`).join("")}
+function cat(n){const d=count(n),t=d.reduce((a,b)=>a+b[1],0);if(!t)return card(Q[n].t,'<p class="empty">Belum ada data.</p>');
+ return card(Q[n].t,bars(d,Math.max(...d.map(x=>x[1])),v=>Math.round(v/t*100)+"%"))}
+function stack(n){const d=count(n),t=d.reduce((a,b)=>a+b[1],0);if(!t)return card(Q[n].t,'<p class="empty">Belum ada data.</p>');
+ return card(Q[n].t,`<div class="stack">${d.map(([k,v],i)=>`<div style="width:${v/t*100}%;background:${(Q[n].c||COL)[i%5]}">${Math.round(v/t*100)}%</div>`).join("")}</div><div class="legend">${d.map(([k],i)=>`<span><i style="background:${(Q[n].c||COL)[i%5]}"></i>${esc(k)}</span>`).join("")}</div>`)}
+function lik(ns){const it=ns.map(n=>[Q[n].t,mean(n)]).filter(x=>x[1]!==null);
+ return card("Rata-rata skor (1 sampai 5)",it.length?bars(it,5,v=>v.toFixed(1)):'<p class="empty">Belum ada data.</p>')}
+const STOP=new Set("yang dan di ke dari untuk karena itu ini saya aku kita kami dengan atau pada adalah akan bisa juga lebih tidak ada jadi agar supaya sebuah dalam oleh sudah masih banyak sangat kalau jika bagi para nya lagi serta mereka kamu anda soalnya asal saja".split(" "));
+const TAB={5:4,16:17};
+function kw(l){const m={};l.forEach(t=>t.toLowerCase().replace(/[^a-z\s]/g," ").split(/\s+/).forEach(w=>{if(w.length>3&&!STOP.has(w))m[w]=(m[w]||0)+1}));return Object.entries(m).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,10)}
+const txAll=n=>rows.map(r=>({t:(r[n]||"").replace(/<br\s*\/?>/gi," ").trim(),g:TAB[n]?(r[TAB[n]]||"").trim():""})).filter(x=>x.t.length>2);
+function txt(n){const all=txAll(n);if(!all.length)return emp(Q[n].t);const gs0=TAB[n]?[...new Set(all.map(x=>x.g).filter(Boolean))]:[],gs=gs0.length>1?gs0:[];
+ return `<div class="panel wide txp" data-n="${n}"><h3>${esc(Q[n].t)}</h3>`+(gs.length?`<div class="tabs">${["Semua",...gs].map((g,i)=>`<button type="button" class="tab${i?"":" on"}" data-g="${i?esc(g):""}">${esc(g)}<i>${i?all.filter(x=>x.g===g).length:all.length}</i></button>`).join("")}</div>`:"")+`<div class="kws"></div><ul class="quotes"></ul><button type="button" class="more btn"></button></div>`}
+function drawTx(el){const n=+el.dataset.n,g=el.dataset.g||"",open=el.dataset.x==="1",all=txAll(n).filter(x=>!g||x.g===g).reverse(),k=kw(all.map(x=>x.t));
+ el.querySelector(".kws").innerHTML=k.length?'<p class="kwl">Kata yang sering muncul</p>'+k.map(([w,c])=>`<span>${esc(w)}<i>${c}</i></span>`).join(""):"";
+ el.querySelector(".quotes").innerHTML=(open?all:all.slice(0,6)).map((x,i)=>`<li style="--i:${Math.min(i,12)}">${esc(x.t)}</li>`).join("");
+ const m=el.querySelector(".more");m.hidden=all.length<=6;m.textContent=open?"Tampilkan lebih sedikit":"Tampilkan semua "+all.length+" jawaban"}
+document.addEventListener("click",e=>{const t=e.target.closest(".tab,.more");if(!t)return;const el=t.closest(".txp");if(t.classList.contains("tab")){el.dataset.g=t.dataset.g||"";el.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b===t))}else el.dataset.x=el.dataset.x==="1"?"0":"1";drawTx(el)});
+const PAL=["#F7931A","#FFD36B","#D9B382","#9A5B1F","#6B3E12"];
+const LS={7:"Influencer",8:"Potensi untung",13:"Tambah aset",14:"Paham risiko",15:"Rugi dan cemas",18:"Belajar dulu"};
+const short=k=>{k=String(k).replace("Lebih dari ",">").replace("Kurang dari ","<").replace(/Rp\. ?/,"Rp").replace(" Tahun","th").replace(" Bulan"," bln").replace(" Juta","jt");return k.length>13?k.slice(0,12)+"…":k};
+const emp=t=>card(t,'<p class="empty">Belum ada data.</p>');
+const sumv=d=>d.reduce((s,x)=>s+x[1],0);
+function arc(cx,cy,R,r,a,b){const L=b-a>Math.PI?1:0,X=(q,d)=>cx+d*Math.cos(q),Y=(q,d)=>cy+d*Math.sin(q);
+ return r?`M${X(a,R)} ${Y(a,R)}A${R} ${R} 0 ${L} 1 ${X(b,R)} ${Y(b,R)}L${X(b,r)} ${Y(b,r)}A${r} ${r} 0 ${L} 0 ${X(a,r)} ${Y(a,r)}Z`:`M${cx} ${cy}L${X(a,R)} ${Y(a,R)}A${R} ${R} 0 ${L} 1 ${X(b,R)} ${Y(b,R)}Z`}
+function donut(n,hole){const d=count(n),t=sumv(d);if(!t)return emp(Q[n].t);let a=-Math.PI/2;
+ const sv=d.map(([k,v],i)=>{const e=a+Math.min(v/t,.9999)*Math.PI*2,s=`<path d="${arc(90,90,82,hole?52:0,a,e)}" fill="${PAL[i%5]}" stroke="var(--surface)" stroke-width="2"/>`;a+=v/t*Math.PI*2;return s}).join("");
+ const lg=d.map(([k,v],i)=>`<li><i style="background:${PAL[i%5]}"></i>${esc(k)} <b>${Math.round(v/t*100)}%</b></li>`).join("");
+ return card(Q[n].t,`<div class="dn"><svg viewBox="0 0 180 180" role="img" aria-label="${esc(Q[n].t)}">${sv}${hole?`<text x="90" y="92" text-anchor="middle" class="big2">${t}</text><text x="90" y="108" text-anchor="middle" class="tx">responden</text>`:""}</svg><ul class="lg">${lg}</ul></div>`)}
+function colchart(items,max,fmt,hist,title,cols){const W=320,H=176,pb=34,n=items.length,bw=W/n,g=hist?0:bw*.3;
+ const b=items.map(([k,v],i)=>{const h=Math.max(0,v/max*(H-pb-20)),x=i*bw+g/2,y=H-pb-h,c=cols?cols[i]:"#F7931A";
+ return `<rect class="bx" x="${x}" y="${y}" width="${Math.max(1,bw-g-(hist?2:0))}" height="${h}" rx="${hist?1:5}" fill="${c}"/><text class="tv" x="${i*bw+bw/2}" y="${y-5}" text-anchor="middle">${fmt(v)}</text><text class="tx" x="${i*bw+bw/2}" y="${H-pb+15}" text-anchor="middle">${esc(short(k))}</text>`}).join("");
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}"><line class="ax" x1="0" x2="${W}" y1="${H-pb}" y2="${H-pb}"/>${b}</svg>`}
+function ordered(n){const m=Object.fromEntries(count(n));return Q[n].o.map(k=>[k,m[k]||0])}
+function hist(n){const d=ordered(n),t=sumv(d);if(!t)return emp(Q[n].t);return card(Q[n].t,colchart(d,Math.max(...d.map(x=>x[1])),v=>v,true,Q[n].t)+`<p class="note">Histogram, jumlah responden per rentang. n = ${t}</p>`)}
+function histL(n){const c=[0,0,0,0,0];col(n).forEach(x=>{const v=LIK[x.toLowerCase()];if(v)c[v-1]++});const t=c.reduce((a,b)=>a+b,0);if(!t)return emp(Q[n].t);
+ return card(Q[n].t,colchart(c.map((v,i)=>[String(i+1),v]),Math.max(...c),v=>v,true,Q[n].t)+`<p class="note">Histogram skor 1 (sangat tidak setuju) sampai 5 (sangat setuju). n = ${t}</p>`)}
+function colCat(n){const d=count(n),t=sumv(d);if(!t)return emp(Q[n].t);const o=Q[n].o||[],cs=d.map(([k],i)=>(Q[n].c||PAL)[o.indexOf(k)>=0?o.indexOf(k)%5:i%5]);
+ return card(Q[n].t,colchart(d,Math.max(...d.map(x=>x[1])),v=>Math.round(v/t*100)+"%",false,Q[n].t,cs)+`<p class="note">n = ${t}</p>`)}
+function colMean(ns){const it=ns.map(n=>[LS[n],mean(n)]).filter(x=>x[1]!==null);if(!it.length)return emp("Rata-rata skor (1 sampai 5)");
+ return card("Rata-rata skor (1 sampai 5)",colchart(it,5,v=>v.toFixed(1).replace(".",","),false,"Rata-rata skor")+'<p class="note">'+ns.map(n=>LS[n]+": "+esc(Q[n].t)).join(". ")+'</p>')}
+function lineArea(ser,xl,area,ymax){const W=320,H=176,pl=28,pb=26,pt=12,pr=10,iw=W-pl-pr,ih=H-pb-pt,n=xl.length,X=i=>pl+(n>1?i/(n-1):.5)*iw,Y=v=>pt+ih-v/ymax*ih;
+ const gr=[0,.5,1].map(f=>{const y=pt+ih-f*ih;return `<line class="ax" x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}"/><text class="tx" x="${pl-4}" y="${y+3}" text-anchor="end">${String(Math.round(ymax*f*10)/10).replace(".",",")}</text>`}).join("");
+ const xs=xl.map((l,i)=>`<text class="tx" x="${X(i)}" y="${H-8}" text-anchor="middle">${esc(l)}</text>`).join("");
+ const ps=ser.map(s=>{const pts=s.v.map((v,i)=>X(i)+","+Y(v)),ln="M"+pts.join("L");return (area?`<path d="${ln}L${X(n-1)},${pt+ih}L${X(0)},${pt+ih}Z" fill="${s.c}" opacity=".22"/>`:"")+`<path d="${ln}" fill="none" stroke="${s.c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`+s.v.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="${s.c}"/>`).join("")}).join("");
+ return `<svg viewBox="0 0 ${W} ${H}" role="img">${gr}<g class="ln">${ps}</g>${xs}</svg>`}
+function areaL(ns){const T="Sebaran jawaban skala 1 sampai 5 (% responden)",cs=["#F7931A","#FFD36B","#D9B382"];
+ const ser=ns.map((n,i)=>{const c=[0,0,0,0,0];col(n).forEach(x=>{const v=LIK[x.toLowerCase()];if(v)c[v-1]++});const t=c.reduce((a,b)=>a+b,0);return{n,v:c.map(v=>t?Math.round(v/t*100):0),c:cs[i%3]}});
+ if(!ser.some(s=>s.v.some(v=>v)))return emp(T);const ym=Math.max(10,Math.ceil(Math.max(...ser.flatMap(s=>s.v))/10)*10);
+ return card(T,lineArea(ser,["1","2","3","4","5"],true,ym)+'<ul class="lg" style="margin-top:8px">'+ser.map(s=>`<li><i style="background:${s.c}"></i>${esc(LS[s.n])}</li>`).join("")+'</ul><p class="note">Area chart. 1 = sangat tidak setuju, 5 = sangat setuju.</p>')}
+function parseDay(s){const m=String(s).match(/(\d{1,4})[\/-](\d{1,2})[\/-](\d{1,4})/);if(!m)return null;const a=+m[1],b=+m[2],c=+m[3];let y,mo,d;if(a>31){y=a;mo=b;d=c}else{y=c;if(a>12){d=a;mo=b}else{mo=a;d=b}}return y*10000+mo*100+d}
+function timeline(){const g={};rows.forEach(r=>{const k=parseDay(r[0]);if(k)g[k]=(g[k]||0)+1});const ks=Object.keys(g).map(Number).sort((a,b)=>a-b),T1="Responden masuk per hari",T2="Responden terkumpul (kumulatif)";
+ if(ks.length<2)return card(T1,'<p class="empty">Perlu data dari minimal 2 hari.</p>')+card(T2,'<p class="empty">Perlu data dari minimal 2 hari.</p>');
+ const lab=k=>String(k%100).padStart(2,"0")+"/"+String(Math.floor(k/100)%100).padStart(2,"0"),n=ks.length,xl=ks.map((k,i)=>i===0||i===n-1||i===Math.floor(n/2)?lab(k):""),per=ks.map(k=>g[k]);let s=0;const cum=per.map(v=>s+=v),mx=a=>Math.max(5,Math.ceil(Math.max(...a)/5)*5);
+ return card(T1,lineArea([{v:per,c:"#F7931A"}],xl,false,mx(per))+'<p class="note">Line chart, jumlah jawaban masuk tiap hari (tanggal/bulan).</p>')+card(T2,lineArea([{v:cum,c:"#F7931A"}],xl,true,mx(cum))+'<p class="note">Area chart, total responden sampai hari itu.</p>')}
+function trend(){const T="Seberapa tertarik karena untung, menurut tingkat pengaruh influencer",g={};rows.forEach(r=>{const x=LIK[(r[7]||"").trim().toLowerCase()],y=LIK[(r[8]||"").trim().toLowerCase()];if(x&&y)(g[x]=g[x]||[]).push(y)});
+ const ks=Object.keys(g).map(Number).sort((a,b)=>a-b);if(ks.length<2)return card(T,'<p class="empty">Belum cukup data.</p>');
+ const v=ks.map(k=>g[k].reduce((a,b)=>a+b,0)/g[k].length),xl=ks.map(k=>k+" (n="+g[k].length+")");
+ return card(T,lineArea([{v,c:"#F7931A"}],xl,false,5)+'<p class="note">Line chart. Tiap titik adalah rata-rata skor no. 8 (tertarik karena untung) untuk responden dengan skor pengaruh influencer (no. 7) di sumbu bawah. n = jumlah responden per titik.</p>')}
+function drawSpec(x){if(typeof x==="number")return Q[x].k==="txt"?txt(x):cat(x);
+ const k=x.startsWith("hl")?"hl":x[0],a=x.slice(k.length).split(",").map(Number);
+ return k==="d"?donut(a[0],1):k==="p"?donut(a[0],0):k==="h"?hist(a[0]):k==="hl"?histL(a[0]):k==="c"?colCat(a[0]):k==="m"?colMean(a):k==="a"?areaL(a):k==="t"?timeline():""}
+function render(){
+ for(const [id,list] of Object.entries(LAYOUT))$(id).innerHTML=list.map(drawSpec).join("");
+ const n=rows.length,pc=(q,v)=>{const c=col(q);return c.length?Math.round(c.filter(x=>x===v).length/c.length*100)+"%":"-"};
+ $("stats").innerHTML=`<div><b>${n}</b><span>responden</span></div><div><b>${pc(4,"Penting")}</b><span>menganggap investasi penting</span></div><div><b>${pc(19,"Ya")}</b><span>tertarik membeli Bitcoin tahun depan</span></div>`;
+ $("status").innerHTML=demo?"<b>Data contoh.</b> Angka di bawah belum hasil survei asli. Unduh respons dari Google Sheets sebagai CSV, lalu muat di sini.":`<b>Data asli:</b> ${n} responden dimuat dari file CSV.`;
+ $("demo").hidden=demo;extra()}
+function cmp(rq,rv,cq,title){const g={};rows.forEach(r=>{const c=(r[cq]||"").trim(),v=(r[rq]||"").trim();if(!c||!v)return;(g[c]=g[c]||[]).push(v)});const it=Object.entries(g).map(([k,a])=>[k+" ("+a.length+")",Math.round(a.filter(x=>x===rv).length/a.length*100)]);return card(title,it.length?bars(it,100,v=>v+"%"):'<p class="empty">Belum ada data.</p>')}
+function extra(){
+ document.querySelectorAll(".txp").forEach(drawTx);
+ $("hc").textContent=rows.length+" responden"+(demo?" · data contoh":"");
+ $("s-banding").innerHTML=cmp(19,"Ya",6,"Tertarik membeli Bitcoin tahun depan, menurut sumber informasi")+cmp(17,"Rugi",12,"Mengalami rugi, menurut sumber dana")+cmp(17,"Rugi",10,"Mengalami rugi, menurut tingkat pemahaman")+trend();
+ const f=[],share=(q,v)=>{const c=col(q);return c.length?Math.round(c.filter(x=>x===v).length/c.length*100):null},m14=mean(14),m15=mean(15),m18=mean(18),t=count(6).sort((a,b)=>b[1]-a[1])[0];
+ if(share(4,"Penting")!==null)f.push(`<b>${share(4,"Penting")}%</b> responden menganggap investasi penting bagi anak muda.`);
+ if(t)f.push(`Sumber informasi terbanyak adalah <b>${esc(t[0])}</b> (${Math.round(t[1]/col(6).length*100)}%).`);
+ if(m18!==null&&m14!==null)f.push(`Skor belajar sebelum berinvestasi rata-rata <b>${m18.toFixed(1)}</b> dari 5, sedangkan skor paham bahwa risikonya tinggi <b>${m14.toFixed(1)}</b>.`);
+ if(share(17,"Rugi")!==null)f.push(`Dari yang melaporkan hasil investasi, <b>${share(17,"Untung")}%</b> untung dan <b>${share(17,"Rugi")}%</b> rugi.`);
+ if(m15!==null)f.push(`Skor kerugian dan rasa cemas rata-rata <b>${m15.toFixed(1)}</b> dari 5.`);
+ if(demo)f.push("Angka di atas dari data contoh, bukan hasil survei asli.");
+ $("find").innerHTML=f.length?f.map(x=>`<li>${x}</li>`).join(""):"<li>Belum ada data.</li>"}
+
+$("file").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>{const p=parseCSV(String(r.result));p.shift();
+  rows=p;demo=false;render()};r.readAsText(f)});
+$("demo").addEventListener("click",()=>{rows=makeDemo();demo=true;render()});
+const SHEET_ID="1pTkRqqx5sJa2qxcca7HBSKB9aZIrpzKXXm9FF7eBvqI";
+const CSV_URLS=["https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv","https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/export?format=csv"];
+let lastCSV="";
+rows=makeDemo();render();
+async function loadCSV(){
+ for(const u of CSV_URLS){try{const r=await fetch(u,{cache:"no-store"});if(!r.ok)continue;const t=await r.text();if(t.trim().startsWith("<"))continue;
+  if(t!==lastCSV){const p=parseCSV(t);p.shift();const q=p.filter(x=>(x[0]||"").trim());if(!q.length)return;lastCSV=t;rows=q;demo=false;render()}
+  $("status").innerHTML="<b>Data asli dari Google Sheets:</b> "+rows.length+" responden. Diperbarui otomatis, terakhir dicek pukul "+new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+".";return}catch(e){}}
+ if(demo)$("status").innerHTML="<b>Data contoh.</b> Belum bisa terhubung ke Google Sheets, jadi angka ini bukan hasil survei asli."}
+loadCSV();setInterval(loadCSV,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadCSV()});
+const fmtIDR=new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0});
+let btcOK=false;
+function showBTC(idr,usd,ch){btcOK=true;$("tpx").textContent=fmtIDR.format(idr);$("tusd").textContent=usd?"≈ $"+Math.round(usd).toLocaleString("en-US"):"";
+ const up=ch>=0,a=ch==null?"":(up?"▲ ":"▼ ")+Math.abs(ch).toFixed(2).replace(".",",")+"%";const c=$("tch");c.textContent=ch==null?"":a+" (24 jam)";c.className=ch==null?"":up?"up":"dn";
+ $("tt").textContent="diperbarui "+new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+ document.querySelectorAll(".pxt").forEach(e=>e.textContent="BTC "+fmtIDR.format(idr)+(ch==null?"":" "+a))}
+async function loadBTC(){
+ try{const r=await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=idr,usd&include_24hr_change=true",{cache:"no-store"});if(!r.ok)throw 0;const d=(await r.json()).bitcoin;if(!d||!d.idr)throw 0;showBTC(d.idr,d.usd,d.idr_24h_change==null?null:d.idr_24h_change);return}catch(e){}
+ try{const r=await fetch("https://indodax.com/api/ticker/btcidr",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json(),p=+d.ticker.last;if(!p)throw 0;showBTC(p,0,null);return}catch(e){}
+ if(!btcOK)$("tpx").textContent="belum tersedia"}
+loadBTC();setInterval(loadBTC,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadBTC()});
+if(/admin/.test(location.search))document.documentElement.classList.add("admin");
+
+(function(){
+const cv=$("coins"),ctx=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion: reduce)").matches,dpr=Math.min(devicePixelRatio||1,2);
+let W=0,H=0,cs=[],heap=[],rest=[];const CAP=44,COLW=22;
+function size(){const r=cv.parentElement.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);heap=Array(Math.ceil(W/COLW)+1).fill(0);rest=[]}
+function mk(init){const w=W>700,r=8+Math.random()*22;return{x:Math.random()*W,y:init?Math.random()*H:-40-Math.random()*H*.3,r,v:1.2+r/12,dx:(Math.random()-.5)*.3,a:Math.random()*6.28,w:.03+Math.random()*.05,t:(Math.random()-.5)*.5}}
+function draw(c){const k=Math.cos(c.a),r=c.r;ctx.save();ctx.globalAlpha=Math.min(1,(W>700?(Math.abs(c.x-W/2)<W*.3?.25:1):.3)*(.5+r/36));ctx.translate(c.x,c.y);ctx.rotate(c.t);ctx.scale(Math.max(Math.abs(k),.1),1);
+ctx.beginPath();ctx.arc(0,0,r,0,6.283);ctx.fillStyle=k>0?"#F7931A":"#D97F0E";ctx.fill();ctx.lineWidth=r*.12;ctx.strokeStyle="#B96A0A";ctx.stroke();
+ctx.beginPath();ctx.arc(0,0,r*.74,0,6.283);ctx.lineWidth=Math.max(1,r*.05);ctx.strokeStyle="#FFB04D";ctx.stroke();
+if(k>.3){ctx.fillStyle="#5C3300";ctx.strokeStyle="#5C3300";ctx.font="700 "+r*1.05+"px Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("B",0,r*.04);
+ctx.lineWidth=Math.max(1,r*.08);ctx.beginPath();for(const s of[-1,1]){ctx.moveTo(s*r*.1,-r*.64);ctx.lineTo(s*r*.1,-r*.46);ctx.moveTo(s*r*.1,r*.5);ctx.lineTo(s*r*.1,r*.68)}ctx.stroke()}
+ctx.restore()}
+function land(c,i){const y=H-heap[i]-c.r*.22;rest.push({x:c.x,y,r:c.r,t:(Math.random()-.5)*.5,f:Math.random()>.5});if(rest.length>420)rest.shift();for(let j=i-1;j<=i+1;j++)if(j>=0&&j<heap.length)heap[j]+=c.r*.18}
+function drawRest(c){ctx.save();ctx.globalAlpha=Math.min(1,(W>700?(Math.abs(c.x-W/2)<W*.3?.25:1):.3)*(.5+c.r/36));ctx.translate(c.x,c.y);ctx.rotate(c.t*.4);ctx.scale(1,.4);ctx.beginPath();ctx.arc(0,0,c.r,0,6.283);ctx.fillStyle=c.f?"#F7931A":"#D97F0E";ctx.fill();ctx.lineWidth=c.r*.14;ctx.strokeStyle="#B96A0A";ctx.stroke();if(c.f){ctx.beginPath();ctx.arc(0,0,c.r*.7,0,6.283);ctx.lineWidth=1;ctx.strokeStyle="#FFB04D";ctx.stroke()}ctx.restore()}
+function seed(){if(still){for(let k=0;k<220;k++){const c=mk(false),i=Math.floor(c.x/COLW);if(heap[i]<CAP)land(c,i)}}}
+function frame(){ctx.clearRect(0,0,W,H);rest.forEach(drawRest);cs.forEach(c=>{if(!still){c.y+=c.v;c.x+=c.dx;c.a+=c.w;const i=Math.max(0,Math.min(heap.length-1,Math.floor(c.x/COLW)));if(c.y+c.r*.5>=H-heap[i]){if(heap[i]<CAP)land(c,i);Object.assign(c,mk(false))}else if(c.y>H+40)Object.assign(c,mk(false))}draw(c)});if(!still)requestAnimationFrame(frame)}
+function start(){size();cs=Array.from({length:W>700?48:22},()=>mk(true));seed();frame()}
+let to;addEventListener("resize",()=>{clearTimeout(to);to=setTimeout(()=>{size();seed();if(still)frame()},150)});
+start()})();
+(function(){
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el){el.dataset.c=1;const m=el.textContent.match(/^(\d+)(.*)$/);if(!m||reduce)return;const to=+m[1],suf=m[2],t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e)+suf;if(p<1)requestAnimationFrame(f)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);if(e.target.classList.contains("stats"))document.querySelectorAll(".stats b:not([data-c])").forEach(countUp)}}),{threshold:.12});
+function reveal(){document.querySelectorAll("main section>h2,main section>.sub,main .bar,.stats,.panel").forEach(el=>{if(el.classList.contains("reveal"))return;const i=[...el.parentNode.children].indexOf(el);el.style.setProperty("--d",Math.min(i,5)*70+"ms");el.classList.add("reveal");io.observe(el)});document.querySelectorAll(".stats.in b:not([data-c])").forEach(countUp)}
+let to;new MutationObserver(()=>{clearTimeout(to);to=setTimeout(reveal,30)}).observe(document.querySelector("main"),{childList:true,subtree:true});
+reveal();
+document.querySelectorAll("main section>h2").forEach(h=>{const w=h.textContent.trim().split(/\s+/);h.innerHTML=w.map((t,i)=>`<span class="w" style="--i:${i}">${i===w.length-1?`<span class="shine">${t}</span>`:t}</span>`).join(" ")});
+const pg=document.getElementById("prog");addEventListener("scroll",()=>{const h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
+const nt=$("notch"),pl=$("pill"),ns=$("nsec");
+const LAB={top:"Gen Z dan Bitcoin",latar:"Latar belakang",hasil:"Hasil survei",banding:"Perbandingan",kesimpulan:"Kesimpulan",metode:"Metodologi",disclaimer:"Disclaimer",tim:"Tim peneliti"};
+function setOpen(o){nt.classList.toggle("open",o);pl.setAttribute("aria-expanded",o);if(o){const b=document.querySelectorAll(".stats b");["n1","n2","n3"].forEach((id,i)=>{$(id).textContent=b[i]?b[i].textContent:"-"})}}
+pl.addEventListener("click",()=>setOpen(!nt.classList.contains("open")));
+if(matchMedia("(hover:hover)").matches){nt.addEventListener("mouseenter",()=>setOpen(true));nt.addEventListener("mouseleave",()=>setOpen(false))}
+nt.addEventListener("click",e=>{if(e.target.closest(".nlinks a"))setOpen(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")setOpen(false)});
+addEventListener("click",e=>{if(!nt.contains(e.target))setOpen(false)});
+let cur="";function spy(){nt.classList.toggle("show",scrollY>innerHeight*.5);let id="top";document.querySelectorAll("main section[id]").forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)id=s.id});if(id!==cur){cur=id;ns.textContent=LAB[id]||id;pl.classList.remove("flip");void pl.offsetWidth;pl.classList.add("flip")}}
+addEventListener("scroll",spy,{passive:true});spy();
+})();
+</script>
+</body>
+</html>
