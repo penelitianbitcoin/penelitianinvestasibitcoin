@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<script>try{if(localStorage.getItem("fm")==="1")document.documentElement.classList.add("fm")}catch(e){}</script>
 <title>Gen Z dan Bitcoin: Hasil Survei</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;700&family=DM+Sans:wght@400;500&display=swap">
 <style>
@@ -100,7 +101,7 @@ h3{font-size:1rem;margin-bottom:16px;line-height:1.3}
 footer{margin:80px 0 48px;color:var(--ink3);font-size:.85rem;border-top:1px solid var(--line);padding-top:24px}
 @media (max-width:640px){nav .logo,nav>.cta{display:none}.row{grid-template-columns:1fr 3rem}.row .lab{grid-column:1/-1}.hero-in{padding-bottom:48px}}
 @media (max-width:640px){.stats div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.fill{transform:none;transition:none}.stack{clip-path:none;transition:none}.track2,.coin3d,.bigcoin,.hero-in{animation:none}.notch,.npanel{transition:none}.pill.flip svg{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html:not(.fm) .reveal{opacity:1;transform:none;transition:none}html:not(.fm) .fill{transform:none;transition:none}html:not(.fm) .stack{clip-path:none;transition:none}html:not(.fm) .track2,html:not(.fm) .coin3d,html:not(.fm) .bigcoin,html:not(.fm) .hero-in{animation:none}html:not(.fm) .notch,html:not(.fm) .npanel{transition:none}html:not(.fm) .pill.flip svg{animation:none}html:not(.fm){scroll-behavior:auto}}
 
 .hero{background:radial-gradient(900px 520px at 88% 100%,rgba(247,147,26,.16),transparent 65%),radial-gradient(800px 420px at 50% -10%,rgba(130,75,10,.28),transparent 70%),linear-gradient(rgba(255,200,140,.035) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(255,200,140,.035) 1px,transparent 1px) 0 0/56px 56px,#0B0704}
 .hero::before,.hero::after{content:"";position:absolute;top:42px;width:10px;height:10px;background:#7A5A12;z-index:1}
@@ -132,7 +133,7 @@ svg .tx{fill:var(--ink3);font-size:10px}svg .tv{fill:var(--ink);font-size:10px}s
 .panel svg{max-width:100%;height:auto;display:block}.dn svg{width:150px}
 .bx{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.7,.2,1) .2s}.panel.in .bx{transform:none}
 .ln{opacity:0;transition:opacity 1s .25s}.panel.in .ln{opacity:1}
-@media (prefers-reduced-motion:reduce){.bx,.dn svg{transform:none;opacity:1;transition:none}.ln{opacity:1;transition:none}}
+@media (prefers-reduced-motion:reduce){html:not(.fm) .bx,html:not(.fm) .dn svg{transform:none;opacity:1;transition:none}html:not(.fm) .ln{opacity:1;transition:none}}
 
 h2{font-size:clamp(2rem,5.5vw,3.6rem);font-weight:700;letter-spacing:-.045em;line-height:1.05}
 h3{font-weight:500;letter-spacing:-.01em}
@@ -163,13 +164,26 @@ h2.in .w{animation:wordin .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc
 .quotes li::before{content:"\201C";color:var(--btc);font-family:Sora,sans-serif;font-size:1.5em;line-height:0;margin-right:6px;vertical-align:-.3em}
 @keyframes qin{from{opacity:0;transform:translateY(10px);filter:blur(6px)}}
 .more{margin-top:16px}
-@media (prefers-reduced-motion:reduce){.w{opacity:1;transform:none;filter:none}h2.in .w,.quotes li{animation:none}.shine,.gold,.stats b,.hugenum{animation:none}}
+@media (prefers-reduced-motion:reduce){html:not(.fm) .w{opacity:1;transform:none;filter:none}html:not(.fm) h2.in .w,html:not(.fm) .quotes li{animation:none}html:not(.fm) .shine,html:not(.fm) .gold,html:not(.fm) .stats b,html:not(.fm) .hugenum{animation:none}}
 .tick{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;align-items:center;width:fit-content;max-width:100%;margin:20px auto 0;padding:10px 20px;border-radius:999px;background:rgba(255,200,140,.07);border:1px solid rgba(255,200,140,.18);font-size:.95rem}
 .tick::before{content:"";width:8px;height:8px;border-radius:50%;background:#F7931A;animation:pulse 1.6s ease-in-out infinite}
 .tick b{font-family:Sora,sans-serif;font-weight:700;font-variant-numeric:tabular-nums}.tl{color:var(--ink3);font-size:.8rem}.tick .up{color:#FFD36B}.tick .dn{color:#D9B382}
 @keyframes pulse{50%{opacity:.3}}
-@media (prefers-reduced-motion:reduce){.tick::before{animation:none}}
+@media (prefers-reduced-motion:reduce){html:not(.fm) .tick::before{animation:none}}
 .bar .btn{display:none}.admin .bar .btn{display:inline-block}.admin .bar .btn[hidden]{display:none}
+.mt{position:fixed;z-index:30;left:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);font:inherit;font-size:.8rem;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,200,140,.3);background:#000;color:var(--ink);cursor:pointer}.mt:hover{border-color:var(--btc)}
+
+.lk{margin:0 0 28px}.lt{font-size:.8rem;color:var(--ink3);margin:0 0 4px}.lq{margin:0 0 6px;font-size:1.05rem;color:var(--ink);font-weight:500}
+.lb{font-family:Sora,sans-serif;font-weight:700;font-size:1.8rem;color:#FFD36B}.lr{margin:0 0 10px;font-size:.95rem;color:var(--ink2)}
+.sb,.stack2{display:flex;height:34px;border-radius:12px;overflow:hidden;gap:2px;clip-path:inset(0 100% 0 0 round 12px);transition:clip-path 1s cubic-bezier(.2,.7,.2,1) .2s}.panel.in .sb,.panel.in .stack2{clip-path:inset(0 0 0 0 round 12px)}
+.sb div,.stack2 div{display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:500;min-width:0}
+.s1{background:#F7931A;color:#2A1700}.s2{background:#D9B382;color:#2A1700}.s3{background:#6B3E12;color:#FFF6DC}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;color:var(--ink2);margin:0 0 20px}.legend2 i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.cr{margin-bottom:16px}.cl{font-size:.95rem;margin-bottom:6px}.cl i{font-style:normal;color:var(--ink3);font-size:.85rem}.how{font-size:.9rem;color:var(--ink2);margin:0 0 14px}
+.sumbox p{font-size:1.02rem;color:#E8D9BD;margin:0 0 12px}.sumbox p b{color:#FFD36B;font-weight:500}.sumbox p.in{font-family:Sora,sans-serif;font-size:clamp(1.2rem,3vw,1.6rem);font-weight:500;color:var(--ink);line-height:1.3;margin:0 0 20px}.sumbox .note{margin-top:16px;font-size:.8rem;color:var(--ink3)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{text-align:center;padding:20px 8px;border-radius:16px;background:rgba(255,200,140,.07)}
+.tile b{display:block;font-family:Sora,sans-serif;font-weight:700;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1}.tile span{display:block;margin-top:4px;color:var(--ink)}.tile i{font-style:normal;font-size:.85rem;color:var(--ink3)}
+@media (prefers-reduced-motion:reduce){html:not(.fm) .sb,html:not(.fm) .stack2{clip-path:none;transition:none}}
 </style>
 </head>
 <body>
@@ -220,8 +234,8 @@ h2.in .w{animation:wordin .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc
 <section><h2>Dampak investasi Bitcoin</h2><p class="sub">Pertanyaan 13 sampai 17: dampak positif, dampak negatif, dan hasil investasi.</p><div class="grid" id="s-dampak"></div></section>
 <section><h2>Literasi dan minat ke depan</h2><p class="sub">Pertanyaan 18 sampai 20.</p><div class="grid" id="s-literasi"></div></section>
 
-<section id="banding"><h2>Perbandingan antar jawaban</h2><p class="sub">Persentase dihitung per kelompok. Angka dalam kurung adalah jumlah responden di kelompok itu.</p><div class="grid" id="s-banding"></div></section>
-<section id="kesimpulan"><h2>Temuan utama dan kesimpulan</h2><p class="sub">Dihitung otomatis dari data yang sedang dimuat.</p><div class="panel"><ul class="find" id="find"></ul></div></section>
+<section id="banding"><h2>Perbandingan antar jawaban</h2><p class="sub">Membandingkan dua jawaban sekaligus, supaya terlihat apakah satu kelompok berbeda dari kelompok lain. Angka dalam kurung adalah jumlah orang di kelompok itu. Karena respondennya masih sedikit, baca ini sebagai gambaran, bukan kesimpulan pasti.</p><div class="grid" id="s-banding"></div></section>
+<section id="kesimpulan"><h2>Temuan utama dan kesimpulan</h2><p class="sub">Dihitung otomatis dari data yang sedang dimuat.</p><div class="panel sumbox" id="sum"></div><div class="panel" style="margin-top:16px"><h3>Rincian angka</h3><ul class="find" id="find"></ul></div></section>
 <section id="metode"><h2>Metodologi</h2><p class="sub">Cara data dikumpulkan dan batasan yang perlu diketahui sebelum membaca hasilnya.</p>
 <div class="grid"><div class="panel"><h3>Metode</h3><p>Survei kuantitatif online lewat Google Form untuk tujuan akademik. Responden mengisi sendiri, sukarela, dan anonim.</p></div>
 <div class="panel"><h3>Instrumen</h3><p>20 pertanyaan tentang profil, pandangan investasi, pendorong minat, perilaku, dampak, dan literasi. Pertanyaan sikap memakai skala 1 sampai 5.</p></div>
@@ -257,7 +271,7 @@ const Q={
 20:{t:"Dampak terbesar Bitcoin bagi anak muda",k:"txt",x:["Bisa bikin ikut-ikutan tanpa paham risikonya.","Membuka peluang belajar investasi sejak dini.","Anak muda gampang tergiur untung cepat.","Jadi lebih melek teknologi keuangan.","Risiko rugi besar kalau tidak hati-hati.","Mendorong kita menabung dan merencanakan keuangan."]}
 };
 const LIK={"sangat tidak setuju":1,"tidak setuju":2,"netral":3,"setuju":4,"sangat setuju":5};
-const LAYOUT={"s-profil":["d1",2,"h3"],"s-pandangan":["p4",5],"s-pendorong":["c6","m7,8"],"s-perilaku":[9,10,"h11","p12"],"s-dampak":["a13,14,15","c17",16],"s-literasi":["hl18","d19",20],"s-waktu":["t"]};
+const LAYOUT={"s-profil":["d1",2,"h3"],"s-pandangan":["p4",5],"s-pendorong":["c6","m7,8"],"s-perilaku":[9,10,"h11","p12"],"s-dampak":["l13,14,15","o17",16],"s-literasi":["hl18","d19",20],"s-waktu":["t"]};
 const COL=["#F7931A","#D9B382","#9A5B1F","#9A3412","#FFD36B"];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -345,20 +359,51 @@ function trend(){const T="Seberapa tertarik karena untung, menurut tingkat penga
  const ks=Object.keys(g).map(Number).sort((a,b)=>a-b);if(ks.length<2)return card(T,'<p class="empty">Belum cukup data.</p>');
  const v=ks.map(k=>g[k].reduce((a,b)=>a+b,0)/g[k].length),xl=ks.map(k=>k+" (n="+g[k].length+")");
  return card(T,lineArea([{v,c:"#F7931A"}],xl,false,5)+'<p class="note">Line chart. Tiap titik adalah rata-rata skor no. 8 (tertarik karena untung) untuk responden dengan skor pengaruh influencer (no. 7) di sumbu bawah. n = jumlah responden per titik.</p>')}
+const TG={13:"Dampak positif",14:"Dampak negatif",15:"Dampak negatif"},FULL={13:"Investasi Bitcoin menambah pendapatan atau aset saya.",14:"Saya memahami bahwa investasi Bitcoin berisiko tinggi.",15:"Investasi Bitcoin dapat menimbulkan kerugian dan rasa cemas."};
+const wide=s=>s.replace('class="panel"','class="panel wide"');
+function likDiv(ns){const T="Seberapa setuju responden dengan pernyataan ini?";let any=false;
+ const body=ns.map(n=>{const v=col(n).map(x=>LIK[x.toLowerCase()]).filter(Boolean),t=v.length;if(!t)return"";any=true;
+  const a=v.filter(x=>x>=4).length,b=v.filter(x=>x===3).length,c=v.filter(x=>x<=2).length,p=x=>Math.round(x/t*100),seg=(x,k)=>x?`<div class="${k}" style="width:${x/t*100}%">${p(x)>=10?p(x)+"%":""}</div>`:"";
+  return `<div class="lk"><p class="lt">${TG[n]}</p><p class="lq">${esc(FULL[n])}</p><p class="lr"><b class="lb">${p(a)}%</b> setuju, ${p(b)}% netral, ${p(c)}% tidak setuju (${t} orang)</p><div class="sb">${seg(a,"s1")}${seg(b,"s2")}${seg(c,"s3")}</div></div>`}).join("");
+ if(!any)return emp(T);
+ return wide(card(T,'<div class="legend2"><span><i class="s1"></i>Setuju dan sangat setuju</span><span><i class="s2"></i>Netral</span><span><i class="s3"></i>Tidak setuju dan sangat tidak setuju</span></div>'+body))}
+function outTiles(n){const d=count(n),t=sumv(d),T="Hasil investasi responden sejauh ini";if(!t)return emp(T);const o=Q[n].o,cs=Q[n].c,m=Object.fromEntries(d),top=d.slice().sort((a,b)=>b[1]-a[1])[0];
+ return wide(card(T,`<div class="tiles">${o.map((k,i)=>{const c=m[k]||0;return `<div class="tile" style="border-top:4px solid ${cs[i]}"><b>${Math.round(c/t*100)}%</b><span>${esc(k)}</span><i>${c} orang</i></div>`}).join("")}</div><p class="note">Dari ${t} responden. Paling banyak: <b>${esc(top[0])}</b>.</p>`))}
+const DARK=["#9A3412","#6B3E12","#9A5B1F"];
+function stackCmp(rq,cq,title,how){const R=Q[rq].o,C=Q[cq].o,cols=Q[rq].c||PAL;
+ const html=C.map(g=>{const sub=rows.map(r=>[(r[cq]||"").trim(),(r[rq]||"").trim()]).filter(x=>x[0]===g&&x[1]),n=sub.length;if(!n)return"";
+  const seg=R.map((o,i)=>{const c=sub.filter(x=>x[1]===o).length,pc=Math.round(c/n*100);return c?`<div style="width:${c/n*100}%;background:${cols[i]};color:${DARK.includes(cols[i])?"#FFF6DC":"#2A1700"}" title="${esc(o)}: ${pc}%">${pc>=10?pc+"%":""}</div>`:""}).join("");
+  return `<div class="cr"><div class="cl">${esc(g)} <i>(${n} orang)</i></div><div class="stack2">${seg}</div></div>`}).join("");
+ if(!html)return emp(title);
+ return wide(card(title,`<p class="how">${how}</p><div class="legend2">${R.map((o,i)=>`<span><i style="background:${cols[i]}"></i>${esc(o)}</span>`).join("")}</div>${html}`))}
 function drawSpec(x){if(typeof x==="number")return Q[x].k==="txt"?txt(x):cat(x);
  const k=x.startsWith("hl")?"hl":x[0],a=x.slice(k.length).split(",").map(Number);
- return k==="d"?donut(a[0],1):k==="p"?donut(a[0],0):k==="h"?hist(a[0]):k==="hl"?histL(a[0]):k==="c"?colCat(a[0]):k==="m"?colMean(a):k==="a"?areaL(a):k==="t"?timeline():""}
+ return k==="l"?likDiv(a):k==="o"?outTiles(a[0]):k==="d"?donut(a[0],1):k==="p"?donut(a[0],0):k==="h"?hist(a[0]):k==="hl"?histL(a[0]):k==="c"?colCat(a[0]):k==="m"?colMean(a):k==="a"?areaL(a):k==="t"?timeline():""}
 function render(){
  for(const [id,list] of Object.entries(LAYOUT))$(id).innerHTML=list.map(drawSpec).join("");
  const n=rows.length,pc=(q,v)=>{const c=col(q);return c.length?Math.round(c.filter(x=>x===v).length/c.length*100)+"%":"-"};
  $("stats").innerHTML=`<div><b>${n}</b><span>responden</span></div><div><b>${pc(4,"Penting")}</b><span>menganggap investasi penting</span></div><div><b>${pc(19,"Ya")}</b><span>tertarik membeli Bitcoin tahun depan</span></div>`;
  $("status").innerHTML=demo?"<b>Data contoh.</b> Angka di bawah belum hasil survei asli. Unduh respons dari Google Sheets sebagai CSV, lalu muat di sini.":`<b>Data asli:</b> ${n} responden dimuat dari file CSV.`;
  $("demo").hidden=demo;extra()}
+function summary(){const el=$("sum");if(!el)return;const n=rows.length;
+ if(!n){el.innerHTML="<h3>Kesimpulan singkat</h3><p class='empty'>Belum ada data.</p>";return}
+ const f1=v=>v.toFixed(1).replace(".",","),lvl=m=>m>=4?"tinggi":m>=3.4?"cukup tinggi":m>=2.6?"sedang":"rendah";
+ const agree=q=>{const v=col(q).map(x=>LIK[x.toLowerCase()]).filter(Boolean);return v.length?Math.round(v.filter(x=>x>=4).length/v.length*100):null};
+ const sh=(q,vals)=>{const c=col(q);return c.length?Math.round(c.filter(x=>vals.includes(x)).length/c.length*100):null};
+ const P=[],src=count(6).sort((a,b)=>b[1]-a[1])[0],m7=mean(7),m8=mean(8),a13=agree(13),a14=agree(14),a15=agree(15),u=sh(17,["Untung"]),im=sh(17,["Impas"]),ru=sh(17,["Rugi"]),a18=agree(18),pm=sh(10,["Sangat Paham","Cukup Paham"]),ya=sh(19,["Ya"]),mg=sh(19,["Mungkin"]);
+ if(src&&m7!==null&&m8!==null)P.push(`<b>Pendorong.</b> ${esc(src[0])} jadi sumber informasi terbanyak (${Math.round(src[1]/col(6).length*100)}%). Pengaruh influencer tergolong ${lvl(m7)} (skor ${f1(m7)} dari 5), dan minat karena potensi untung ${lvl(m8)} (${f1(m8)}).`);
+ if(a13!==null&&a14!==null&&a15!==null)P.push(`<b>Dampak.</b> ${a13}% setuju Bitcoin menambah pendapatan atau aset, ${a15}% setuju bisa menimbulkan kerugian dan rasa cemas, dan ${a14}% paham bahwa risikonya tinggi.`);
+ if(u!==null)P.push(`<b>Hasil investasi.</b> ${u}% untung, ${im}% impas, ${ru}% rugi.`);
+ if(a18!==null&&pm!==null)P.push(`<b>Literasi.</b> ${a18}% setuju perlu belajar dulu sebelum berinvestasi, dan ${pm}% merasa cukup atau sangat paham Bitcoin.`);
+ if(ya!==null)P.push(`<b>Minat.</b> ${ya}% tertarik berinvestasi dalam setahun ke depan, ${mg}% masih mungkin.`);
+ let k="";if(a13!==null&&a15!==null){k=a13>=50&&a15>=50?"melihat Bitcoin sebagai peluang sekaligus risiko":a13>=50?"lebih melihat Bitcoin sebagai peluang":a15>=50?"lebih melihat Bitcoin sebagai risiko":"masih terbagi dalam menilai Bitcoin"}
+ el.innerHTML=`<h3>Kesimpulan singkat</h3>${k?`<p class="in">Intinya, responden ${k}.</p>`:""}${P.map(x=>`<p>${x}</p>`).join("")}<p class="note">Berdasarkan ${n} responden${demo?" (data contoh, bukan hasil asli)":""}. Sampel tidak acak, jadi tidak mewakili seluruh Gen Z.</p>`}
 function cmp(rq,rv,cq,title){const g={};rows.forEach(r=>{const c=(r[cq]||"").trim(),v=(r[rq]||"").trim();if(!c||!v)return;(g[c]=g[c]||[]).push(v)});const it=Object.entries(g).map(([k,a])=>[k+" ("+a.length+")",Math.round(a.filter(x=>x===rv).length/a.length*100)]);return card(title,it.length?bars(it,100,v=>v+"%"):'<p class="empty">Belum ada data.</p>')}
 function extra(){
+ summary();
  document.querySelectorAll(".txp").forEach(drawTx);
  $("hc").textContent=rows.length+" responden"+(demo?" · data contoh":"");
- $("s-banding").innerHTML=cmp(19,"Ya",6,"Tertarik membeli Bitcoin tahun depan, menurut sumber informasi")+cmp(17,"Rugi",12,"Mengalami rugi, menurut sumber dana")+cmp(17,"Rugi",10,"Mengalami rugi, menurut tingkat pemahaman")+trend();
+ $("s-banding").innerHTML=stackCmp(17,10,"Apakah yang lebih paham Bitcoin lebih sering untung?","Cara baca: tiap baris adalah satu kelompok responden menurut tingkat pemahamannya. Warna menunjukkan berapa persen orang di kelompok itu yang untung, impas, atau rugi.")+stackCmp(19,6,"Dari mana mereka tahu Bitcoin, dan apakah masih mau membeli tahun depan?","Cara baca: tiap baris adalah satu sumber informasi. Warna menunjukkan berapa persen orang di sumber itu yang menjawab ya, mungkin, atau tidak.")+stackCmp(17,12,"Uang yang dipakai untuk membeli Bitcoin, dan hasil investasinya","Cara baca: tiap baris adalah satu sumber dana. Warna menunjukkan berapa persen orang di kelompok itu yang untung, impas, atau rugi.");
  const f=[],share=(q,v)=>{const c=col(q);return c.length?Math.round(c.filter(x=>x===v).length/c.length*100):null},m14=mean(14),m15=mean(15),m18=mean(18),t=count(6).sort((a,b)=>b[1]-a[1])[0];
  if(share(4,"Penting")!==null)f.push(`<b>${share(4,"Penting")}%</b> responden menganggap investasi penting bagi anak muda.`);
  if(t)f.push(`Sumber informasi terbanyak adalah <b>${esc(t[0])}</b> (${Math.round(t[1]/col(6).length*100)}%).`);
@@ -393,10 +438,11 @@ async function loadBTC(){
  try{const r=await fetch("https://indodax.com/api/ticker/btcidr",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json(),p=+d.ticker.last;if(!p)throw 0;showBTC(p,0,null);return}catch(e){}
  if(!btcOK)$("tpx").textContent="belum tersedia"}
 loadBTC();setInterval(loadBTC,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadBTC()});
+(function(){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)return;const on=document.documentElement.classList.contains("fm"),b=document.createElement("button");b.type="button";b.className="mt";b.textContent=on?"Matikan animasi":"Animasi dimatikan oleh perangkatmu. Nyalakan";b.onclick=()=>{try{on?localStorage.removeItem("fm"):localStorage.setItem("fm","1")}catch(e){}location.reload()};document.body.appendChild(b)})();
 if(/admin/.test(location.search))document.documentElement.classList.add("admin");
 
 (function(){
-const cv=$("coins"),ctx=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion: reduce)").matches,dpr=Math.min(devicePixelRatio||1,2);
+const cv=$("coins"),ctx=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion: reduce)").matches&&!document.documentElement.classList.contains("fm"),dpr=Math.min(devicePixelRatio||1,2);
 let W=0,H=0,cs=[],heap=[],rest=[];const CAP=44,COLW=22;
 function size(){const r=cv.parentElement.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);heap=Array(Math.ceil(W/COLW)+1).fill(0);rest=[]}
 function mk(init){const w=W>700,r=8+Math.random()*22;return{x:Math.random()*W,y:init?Math.random()*H:-40-Math.random()*H*.3,r,v:1.2+r/12,dx:(Math.random()-.5)*.3,a:Math.random()*6.28,w:.03+Math.random()*.05,t:(Math.random()-.5)*.5}}
@@ -414,7 +460,7 @@ function start(){size();cs=Array.from({length:W>700?48:22},()=>mk(true));seed();
 let to;addEventListener("resize",()=>{clearTimeout(to);to=setTimeout(()=>{size();seed();if(still)frame()},150)});
 start()})();
 (function(){
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches&&!document.documentElement.classList.contains("fm");
 function countUp(el){el.dataset.c=1;const m=el.textContent.match(/^(\d+)(.*)$/);if(!m||reduce)return;const to=+m[1],suf=m[2],t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e)+suf;if(p<1)requestAnimationFrame(f)})(t0)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);if(e.target.classList.contains("stats"))document.querySelectorAll(".stats b:not([data-c])").forEach(countUp)}}),{threshold:.12});
 function reveal(){document.querySelectorAll("main section>h2,main section>.sub,main .bar,.stats,.panel").forEach(el=>{if(el.classList.contains("reveal"))return;const i=[...el.parentNode.children].indexOf(el);el.style.setProperty("--d",Math.min(i,5)*70+"ms");el.classList.add("reveal");io.observe(el)});document.querySelectorAll(".stats.in b:not([data-c])").forEach(countUp)}
